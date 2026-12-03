@@ -21,14 +21,12 @@ import java.util.UUID
  * [PokedexProgressTask] tracks Pokédex Completion (not new entries from task unlock like other tasks).
  * Progress is determined by the number of Pokémon caught or seen in a specified Pokédex - Meaning task could be immediately completed on unlock
  *
- * TODO: Needs more testing with "fakemon" and other modded Pokémon to ensure they are counted correctly, esp in the national dex
- *
- * @param dex Pokédex type to track progress for, default is "any" for all dexes
- * @param caughtOnly If true, only counts caught Pokémon; if false, counts both caught and seen/scanned Pokémon
+ * @param dex Pokédex type to track progress for, default is `global` for all dexes - Uses autocomplete internally for only valid dexes (except `global`)
+ * @param caughtOnly If `true`, only counts caught Pokémon; if `false`, counts both caught and seen/scanned Pokémon
  */
 class PokedexProgressTask(
     override val taskId: String,
-    val dex: String = "cobblemon:national",
+    val dex: String = "global",
     val caughtOnly: Boolean = false,
     override val amount: Int = 100,
     override val display: CobblemonQuestElementDisplay
@@ -37,7 +35,11 @@ class PokedexProgressTask(
     override fun matches(input: PokedexDataChangedEvent): Boolean = true
 
     fun parseDexIdentifier(): Identifier? {
-        val dexVal = if(dex.isEmpty()) "cobblemon:national" else dex.trim().lowercase()
+        val dexVal = dex.trim().lowercase()
+
+        // Global is a special value, not a registered Pokédex.
+        if (dexVal.isEmpty() || dexVal == "global") return null
+
         val dexName = if (':' in dexVal) dexVal else "cobblemon:$dexVal"
         return Identifier.tryParse(dexName)
     }
@@ -45,32 +47,27 @@ class PokedexProgressTask(
     private fun updatePokedexProgress(
         progress: AbstractNbtNumber, playerId: UUID
     ): AbstractNbtNumber {
-        // Default to national dex if the specified dex is invalid / not found
-        val nationalId = Identifier.of("cobblemon", "national")
-        val parsedDexId = parseDexIdentifier()
-        val dexId = when {
-            parsedDexId == null -> nationalId
-            parsedDexId == nationalId -> nationalId
-            Dexes.dexEntryMap.containsKey(parsedDexId) -> parsedDexId
-            else -> nationalId
-        }
+        // Fall back to global progress if the specified dex is invalid or not found.
+        val dexId = parseDexIdentifier()
+            ?.takeIf { Dexes.dexEntryMap.containsKey(it) }
 
         val pokedex = Cobblemon.playerDataManager
             .getPokedexData(playerId)
-        val count = if (dexId.path.equals("national", ignoreCase = true)) {
+
+        val count = if (dexId == null) {
+            // Global progress for invalid/global dex
             if (caughtOnly) {
                 pokedex.getGlobalCalculatedValue(CaughtCount)
             } else {
                 pokedex.getGlobalCalculatedValue(SeenCount)
             }
         } else {
-            if (!Dexes.dexEntryMap.containsKey(dexId)) return progress
-
-            if (caughtOnly)
+            // Validated dex ID for counting progress
+            if (caughtOnly) {
                 pokedex.getDexCalculatedValue(dexId, CaughtCount)
-            else
+            } else {
                 pokedex.getDexCalculatedValue(dexId, SeenCount)
-
+            }
         }
 
         val current = storage().readInt(progress)
@@ -82,19 +79,12 @@ class PokedexProgressTask(
     }
 
     override fun init(
-        type: QuestTaskType<*>,
-        progress: AbstractNbtNumber,
-        player: ServerPlayerEntity
-    ): AbstractNbtNumber {
-        return updatePokedexProgress(progress, player.uuid)
-    }
+        type: QuestTaskType<*>, progress: AbstractNbtNumber, player: ServerPlayerEntity
+    ): AbstractNbtNumber = updatePokedexProgress(progress, player.uuid)
+
     override fun test(
-        type: QuestTaskType<*>,
-        progress: AbstractNbtNumber,
-        input: PokedexDataChangedEvent
-    ): AbstractNbtNumber {
-        return updatePokedexProgress(progress, input.playerUUID)
-    }
+        type: QuestTaskType<*>, progress: AbstractNbtNumber, input: PokedexDataChangedEvent
+    ): AbstractNbtNumber = updatePokedexProgress(progress, input.playerUUID)
 
     companion object {
         val DEFAULT_APPEARANCE = CobblemonQuestElementDisplay(pokemonIconOverride = "pikachu")
@@ -114,7 +104,7 @@ class PokedexProgressTask(
                     RecordCodecBuilder.point<PokedexProgressTask, String>(id),
 
                     Codec.STRING
-                        .optionalFieldOf("dex", "cobblemon:national")
+                        .optionalFieldOf("dex", "global")
                         .forGetter(PokedexProgressTask::dex),
 
                     Codec.BOOL
