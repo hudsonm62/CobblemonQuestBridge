@@ -85,9 +85,6 @@ subprojects {
         from(rootProject.file("LICENSE")) {
             rename { "${it}" }
         }
-        from(rootProject.file("icon.png")) {
-            rename { "${it}" }
-        }
     }
 
     // dokka javadocs

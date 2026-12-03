@@ -10,6 +10,7 @@
 
 - Pokédex Progress Task now has a default "global" mode (instead of relying on `national` fallback).
 - Event Handler registration moved to `BridgeEvents` object for organisation purposes.
+- Icon path to inside `assets/`
 
 [Unreleased]: https://github.com/hudsonm62/CobblemonQuestBridge/compare/v0.1.0...dev
 
