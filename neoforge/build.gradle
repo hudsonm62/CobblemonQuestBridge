@@ -52,7 +52,7 @@ dependencies {
     modImplementation ("earth.terrarium.olympus:olympus-neoforge-1.21:${olympus_version}")
 
     // Iolaus Library
-    modImplementation ("com.ziroau:iolaus:${iolaus_version}+neoforge")
+    modImplementation ("com.ziroau:iolaus:${iolaus_neoforge_version}")
 }
 
 processResources {
@@ -62,7 +62,7 @@ processResources {
     inputs.property 'homepage', rootProject.homepage
     inputs.property 'issue_tracker', rootProject.issue_tracker
     inputs.property 'icon_path', rootProject.icon_path
-    inputs.property 'iolaus_version', rootProject.iolaus_version
+    inputs.property 'iolaus_version', rootProject.iolaus_neoforge_version
 
     filesMatching('META-INF/neoforge.mods.toml') {
         expand(

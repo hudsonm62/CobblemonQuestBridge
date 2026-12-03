@@ -16,5 +16,5 @@ dependencies {
     modCompileOnlyApi ("earth.terrarium.olympus:olympus-fabric-1.21:${olympus_version}")
 
     // Iolaus Library
-    modCompileOnlyApi ("com.ziroau:iolaus:${iolaus_version}+fabric")
+    modCompileOnlyApi ("com.ziroau:iolaus:${iolaus_fabric_version}")
 }
