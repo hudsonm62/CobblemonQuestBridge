@@ -2,7 +2,15 @@
 
 ## [Unreleased]
 
-[Unreleased]: https://github.com/hudsonm62/CobblemonQuestBridge/compare/v0.1.0...master
+### Added
+
+- Debug log messages for registration & initialization.
+
+### Changed
+
+- Event Handler registration moved to `BridgeEvents` object for organisation purposes.
+
+[Unreleased]: https://github.com/hudsonm62/CobblemonQuestBridge/compare/v0.1.0...dev
 
 ## [0.1.0] - 2026-11-26
 

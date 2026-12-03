@@ -21,7 +21,7 @@ interface AbstractQuestReward<T : AbstractQuestReward<T>> : BaseQuestReward<T>, 
             quest.rewards()[rewardId] === this
         } ?: run {
             CobbleQuestBridge.LOGGER.error(
-                "[CQB] Could not find quest for reward '{}'",
+                "Could not find quest for reward '{}'",
                 rewardId
             )
             return
