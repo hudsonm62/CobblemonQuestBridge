@@ -1,9 +1,9 @@
 plugins {
-    id 'dev.architectury.loom' version '1.17.493' apply false
+    id 'dev.architectury.loom' version '1.17.495' apply false
     id 'architectury-plugin' version '3.5-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.6.1' apply false
-    id 'org.jetbrains.kotlin.jvm' version '2.4.21' apply false
-    id 'org.jetbrains.dokka' version '2.3.0' apply false
+    id 'org.jetbrains.kotlin.jvm' version '2.5.0' apply false
+    id 'org.jetbrains.dokka' version '2.3.1' apply false
     id 'idea'
 }
 
@@ -83,9 +83,6 @@ subprojects {
 
     tasks.named("jar", Jar) {
         from(rootProject.file("LICENSE")) {
-            rename { "${it}" }
-        }
-        from(rootProject.file("icon.png")) {
             rename { "${it}" }
         }
     }

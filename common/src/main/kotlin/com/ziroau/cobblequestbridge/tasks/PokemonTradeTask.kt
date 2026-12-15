@@ -3,6 +3,7 @@ package com.ziroau.cobblequestbridge.tasks
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import com.ziroau.cobblequestbridge.CobbleQuestBridge.MOD_ID
 import com.ziroau.cobblequestbridge.api.data.CobblemonQuestElementDisplay
 import com.ziroau.cobblequestbridge.api.data.CustomizableQuestElement
 import com.ziroau.cobblequestbridge.api.data.Helpers.attributeMatcher
@@ -48,10 +49,7 @@ class PokemonTradeTask(
     override fun type(): QuestTaskType<PokemonTradeTask> = TYPE
 
     private class Type : QuestTaskType<PokemonTradeTask> {
-        override fun id(): Identifier =
-            Identifier.of(
-                "cobblequestbridge", "pokemon_trade"
-            )
+        override fun id(): Identifier = Identifier.of(MOD_ID, "pokemon_trade")
 
         override fun codec(id: String): MapCodec<PokemonTradeTask> =
             RecordCodecBuilder.mapCodec { instance ->

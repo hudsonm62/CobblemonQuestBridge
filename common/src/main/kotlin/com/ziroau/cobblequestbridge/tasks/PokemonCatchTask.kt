@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import com.ziroau.cobblequestbridge.CobbleQuestBridge.MOD_ID
 import com.ziroau.cobblequestbridge.api.data.CobblemonQuestElementDisplay
 import com.ziroau.cobblequestbridge.api.data.CustomizableQuestElement
 import com.ziroau.cobblequestbridge.api.data.Helpers.attributeMatcher
@@ -38,10 +39,7 @@ data class PokemonCatchTask(
     override fun type(): QuestTaskType<PokemonCatchTask> = TYPE
 
     private class Type : QuestTaskType<PokemonCatchTask> {
-        override fun id(): Identifier =
-            Identifier.of(
-                "cobblequestbridge", "pokemon_catch"
-            )
+        override fun id(): Identifier = Identifier.of(MOD_ID, "pokemon_catch")
 
         override fun codec(id: String): MapCodec<PokemonCatchTask> =
             RecordCodecBuilder.mapCodec { instance ->

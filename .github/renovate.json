@@ -32,6 +32,18 @@
             "description": "Only allow v5.x.x Kotlin For Forge",
             "matchPackageNames": ["thedarkcolour:kotlinforforge-neoforge"],
             "allowedVersions": "/^5\\./"
+        },
+        {
+            "description": "Iolaus on Fabric",
+            "matchPackageNames": ["com.ziroau:iolaus"],
+            "matchCurrentValue": "/\\+fabric$/",
+            "allowedVersions": "/fabric$/"
+        },
+        {
+            "description": "Iolaus on NeoForge",
+            "matchPackageNames": ["com.ziroau:iolaus"],
+            "matchCurrentValue": "/\\+neoforge$/",
+            "allowedVersions": "/neoforge$/"
         }
     ]
 }

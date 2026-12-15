@@ -42,7 +42,7 @@ data class PokemonReward(
 
         if (name.isBlank() || name == "any" || pokemonSpecies == null) {
             CobbleQuestBridge.LOGGER.error(
-                "[CQB] Cannot claim Pokémon Reward from '{}' for '{}': Invalid species '{}'",
+                "Cannot claim Pokémon Reward from '{}' for '{}': Invalid species '{}'",
                 rewardId, player.gameProfile.name, species
             )
             if (unclaimOnFail)
@@ -61,7 +61,7 @@ data class PokemonReward(
             val availableSpace = partySpace + pcSpace
             if (availableSpace < count) {
                 CobbleQuestBridge.LOGGER.warn(
-                    "[CQB] Cannot deliver Pokémon reward '{}' to '{}': Insufficient storage (required: {} | available: {})",
+                    "Cannot deliver Pokémon reward '{}' to '{}': Insufficient storage (required: {} | available: {})",
                     rewardId, player.gameProfile.name, count, availableSpace
                 )
                 markUnclaimed(player)

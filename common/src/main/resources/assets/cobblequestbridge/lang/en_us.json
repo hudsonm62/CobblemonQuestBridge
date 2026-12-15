@@ -62,8 +62,10 @@
 
     "tasks.cobblequestbridge.pokedex_progress": "📖 Pokédex Progress",
     "tasks.cobblequestbridge.pokedex_progress.title.seen": "Pokédex: Discover %1$s %2$s Pokémon",
+    "tasks.cobblequestbridge.pokedex_progress.title.seen.global": "Pokédex: Discover %1$s Pokémon",
     "tasks.cobblequestbridge.pokedex_progress.description.seen": "Discover %1$sx Pokémon in the %2$s Pokédex",
     "tasks.cobblequestbridge.pokedex_progress.title.seen.caught": "Pokédex: Obtain %1$s %2$s Pokémon",
+    "tasks.cobblequestbridge.pokedex_progress.title.seen.caught.global": "Pokédex: Obtain %1$s Pokémon",
     "tasks.cobblequestbridge.pokedex_progress.description.seen.caught": "Obtain %1$sx Pokémon in the %2$s Pokédex",
     "setting.cobblequestbridge.pokedex_progress.dex": "Pokédex Region",
     "setting.cobblequestbridge.pokedex_progress.caughtOnly": "Count Only Caught Pokémon",
@@ -157,5 +159,7 @@
     "gui.cobblequestbridge.battletype.pvw.alternate": "Wild",
 
     "chat.cobblequestbridge.pokemon_reward.insufficient_space": "You don't have enough space in your Party & PC!",
-    "chat.cobblequestbridge.pokemon_reward.insufficient_space.hint": "Make some space, then try claiming this reward again."
+    "chat.cobblequestbridge.pokemon_reward.insufficient_space.hint": "Make some space, then try claiming this reward again.",
+
+    "widget.cobblequestbridge.pokedex_progress.dex.global": "Global"
 }

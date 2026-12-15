@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import com.ziroau.cobblequestbridge.CobbleQuestBridge
-import com.ziroau.cobblequestbridge.CobbleQuestBridge.LOGGER
 import com.ziroau.cobblequestbridge.api.data.CobblemonQuestElementDisplay
 import com.ziroau.cobblequestbridge.api.data.CustomizableQuestElement
 import com.ziroau.cobblequestbridge.api.molang.MoLangExecutor
@@ -27,7 +26,7 @@ class MoLangScriptReward(
             else "cobblemon:$script"
         )
         if(scriptId == null) {
-            LOGGER.error("Invalid MoLang script identifier '$script', in reward '$rewardId' claimed by player '${player.gameProfile.name}'")
+            CobbleQuestBridge.LOGGER.error("Invalid MoLang script identifier '$script', in reward '$rewardId' claimed by player '${player.gameProfile.name}'")
             return Stream.empty()
         }
 

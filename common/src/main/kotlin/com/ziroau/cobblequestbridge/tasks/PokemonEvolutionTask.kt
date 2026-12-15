@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.api.events.pokemon.evolution.EvolutionCompleteEv
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import com.ziroau.cobblequestbridge.CobbleQuestBridge.MOD_ID
 import com.ziroau.cobblequestbridge.api.data.CobblemonQuestElementDisplay
 import com.ziroau.cobblequestbridge.api.data.CustomizableQuestElement
 import com.ziroau.cobblequestbridge.api.data.Helpers.attributeMatcher
@@ -47,10 +48,7 @@ class PokemonEvolutionTask(
     override fun type(): QuestTaskType<PokemonEvolutionTask> = TYPE
 
     private class Type : QuestTaskType<PokemonEvolutionTask> {
-        override fun id(): Identifier =
-            Identifier.of(
-                "cobblequestbridge", "pokemon_evolution"
-            )
+        override fun id(): Identifier = Identifier.of(MOD_ID, "pokemon_evolution")
 
         override fun codec(id: String): MapCodec<PokemonEvolutionTask> =
             RecordCodecBuilder.mapCodec { instance ->

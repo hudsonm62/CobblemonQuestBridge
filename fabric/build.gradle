@@ -41,7 +41,10 @@ dependencies {
     modImplementation ("earth.terrarium.olympus:olympus-fabric-1.21:${olympus_version}")
 
     // Iolaus Library
-    modImplementation ("com.ziroau:iolaus:${iolaus_version}+fabric")
+    modImplementation ("com.ziroau:iolaus:${iolaus_fabric_version}")
+
+    // TEMPORARY
+    modLocalRuntime "com.ziroau:permissionvalidator:1.0.1:fabric-mc1.21.1"
 }
 
 processResources {
@@ -51,7 +54,7 @@ processResources {
     inputs.property 'homepage', rootProject.homepage
     inputs.property 'issue_tracker', rootProject.issue_tracker
     inputs.property 'icon_path', rootProject.icon_path
-    inputs.property 'iolaus_version', rootProject.iolaus_version
+    inputs.property 'iolaus_version', rootProject.iolaus_fabric_version
 
     filesMatching('fabric.mod.json') {
         expand(

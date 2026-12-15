@@ -1,5 +1,6 @@
 package com.ziroau.cobblequestbridge.tasks
 
+import com.ziroau.cobblequestbridge.CobbleQuestBridge.LOGGER
 import com.ziroau.iolaus.api.registry.TasksRegistry
 
 object BridgeTasks {
@@ -13,5 +14,6 @@ object BridgeTasks {
             PokemonTradeTask.TYPE,
             FossilRestoreTask.TYPE
         )
+        LOGGER.debug("CQB Task Types registered.")
     }
 }

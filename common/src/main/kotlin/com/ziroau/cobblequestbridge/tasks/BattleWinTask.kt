@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import com.teamresourceful.resourcefullib.common.codecs.EnumCodec
+import com.ziroau.cobblequestbridge.CobbleQuestBridge.MOD_ID
 import com.ziroau.cobblequestbridge.api.data.BattleTypeEnum
 import com.ziroau.cobblequestbridge.api.data.CobblemonQuestElementDisplay
 import com.ziroau.cobblequestbridge.api.data.CustomizableQuestElement
@@ -35,10 +36,7 @@ data class BattleWinTask(
     override fun type(): QuestTaskType<BattleWinTask> = TYPE
 
     private class Type : QuestTaskType<BattleWinTask> {
-        override fun id(): Identifier =
-            Identifier.of(
-                "cobblequestbridge", "battle_win"
-            )
+        override fun id(): Identifier = Identifier.of(MOD_ID, "battle_win")
 
         override fun codec(id: String): MapCodec<BattleWinTask> =
             RecordCodecBuilder.mapCodec { instance ->
