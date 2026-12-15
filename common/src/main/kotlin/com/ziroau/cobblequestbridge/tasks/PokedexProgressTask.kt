@@ -8,6 +8,7 @@ import com.cobblemon.mod.common.api.pokedex.SeenCount
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import com.ziroau.cobblequestbridge.CobbleQuestBridge.MOD_ID
 import com.ziroau.cobblequestbridge.api.data.CobblemonQuestElementDisplay
 import com.ziroau.cobblequestbridge.api.data.CustomizableQuestElement
 import com.ziroau.iolaus.api.tasks.CountedQuestTask
@@ -96,7 +97,7 @@ class PokedexProgressTask(
     override fun type(): QuestTaskType<PokedexProgressTask> = TYPE
 
     private class Type : QuestTaskType<PokedexProgressTask> {
-        override fun id(): Identifier = Identifier.of("cobblequestbridge", "pokedex_progress")
+        override fun id(): Identifier = Identifier.of(MOD_ID, "pokedex_progress")
 
         override fun codec(id: String): MapCodec<PokedexProgressTask> =
             RecordCodecBuilder.mapCodec { instance ->
