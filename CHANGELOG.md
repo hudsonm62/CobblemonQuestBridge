@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+[Unreleased]: https://github.com/hudsonm62/CobblemonQuestBridge/compare/v0.1.1...dev
+
+## [0.1.1] - 2026-12-15
+
 ### Added
 
 - Debug log messages for registration & initialization.
@@ -12,7 +16,7 @@
 - Event Handler registration moved to `BridgeEvents` object for organisation purposes.
 - Icon path to inside `assets/`
 
-[Unreleased]: https://github.com/hudsonm62/CobblemonQuestBridge/compare/v0.1.0...dev
+[0.1.1]: https://github.com/hudsonm62/CobblemonQuestBridge/releases/tag/v0.1.1
 
 ## [0.1.0] - 2026-11-26
 
@@ -31,7 +35,7 @@
 
 - Some obsolete loggers & imports
 
-[0.1.0]: https://modrinth.com/mod/cobblemon-quest-bridge/version/0.1.0
+[0.1.0]: https://github.com/hudsonm62/CobblemonQuestBridge/releases/tag/v0.1.0
 
 ## [0.0.5] - 2026-10-28
 
@@ -47,7 +51,7 @@
 - Pokemon Trade Task
 - Fossil Restore Task
 
-[0.0.5]: https://modrinth.com/mod/cobblemon-quest-bridge/version/0.0.5
+[0.0.5]: https://github.com/hudsonm62/CobblemonQuestBridge/releases/tag/v0.0.5
 
 ## [0.0.4] - 2026-10-27
 
@@ -66,7 +70,7 @@
 - Potential issues with namespacing/species names
 - Missing modifier in setting initializer
 
-[0.0.4]: https://modrinth.com/mod/cobblemon-quest-bridge/version/0.0.4
+[0.0.4]: https://github.com/hudsonm62/CobblemonQuestBridge/releases/tag/v0.0.4
 
 ## [0.0.3] - 2026-10-23
 
@@ -85,7 +89,7 @@
 
 - Several now unused imports
 
-[0.0.3]: https://modrinth.com/mod/cobblemon-quest-bridge/version/0.0.3
+[0.0.3]: https://github.com/hudsonm62/CobblemonQuestBridge/releases/tag/v0.0.3
 
 ## [0.0.2] - 2026-10-22
 
@@ -99,10 +103,10 @@
 
 - Sources Jar not including the `common` project
 
-[0.0.2]: https://modrinth.com/mod/cobblemon-quest-bridge/version/0.0.2
+[0.0.2]: https://github.com/hudsonm62/CobblemonQuestBridge/releases/tag/v0.0.2
 
 ## [0.0.1] - 2026-10-22
 
 - Alpha Release
 
-[0.0.1]: https://modrinth.com/mod/cobblemon-quest-bridge/version/0.0.1
+[0.0.1]: https://github.com/hudsonm62/CobblemonQuestBridge/releases/tag/v0.0.1
